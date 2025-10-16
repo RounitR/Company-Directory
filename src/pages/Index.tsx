@@ -15,6 +15,7 @@ import { FilterPanel, Filters } from "@/components/FilterPanel";
 import { LoadingSkeleton } from "@/components/LoadingSkeleton";
 import { EmptyState } from "@/components/EmptyState";
 import { fetchCompanies, getFilterOptions, type Company, type CompaniesQueryParams } from "@/lib/api";
+import { useDebounce } from "@/hooks/use-debounce";
 
 const ITEMS_PER_PAGE = 9;
 
@@ -29,6 +30,12 @@ const Index = () => {
     foundedYear: "All Years",
   });
 
+  // Debounce search query to avoid excessive API calls
+  const debouncedSearchQuery = useDebounce(searchQuery, 300);
+  
+  // Track if search is being debounced
+  const isSearching = searchQuery !== debouncedSearchQuery;
+
   // Build query parameters for API
   const queryParams = useMemo((): CompaniesQueryParams => {
     const params: CompaniesQueryParams = {
@@ -36,9 +43,9 @@ const Index = () => {
       limit: ITEMS_PER_PAGE,
     };
 
-    // Add search
-    if (searchQuery.trim()) {
-      params.search = searchQuery.trim();
+    // Add search (using debounced value)
+    if (debouncedSearchQuery.trim()) {
+      params.search = debouncedSearchQuery.trim();
     }
 
     // Add filters
@@ -76,7 +83,7 @@ const Index = () => {
     }
 
     return params;
-  }, [searchQuery, filters, sortBy, currentPage]);
+  }, [debouncedSearchQuery, filters, sortBy, currentPage]);
 
   // Fetch companies data
   const {
@@ -84,11 +91,14 @@ const Index = () => {
     isLoading,
     isError,
     error,
+    refetch,
   } = useQuery({
     queryKey: ["companies", queryParams],
     queryFn: () => fetchCompanies(queryParams),
     staleTime: 5 * 60 * 1000, // 5 minutes
     gcTime: 10 * 60 * 1000, // 10 minutes
+    retry: 2, // Retry failed requests up to 2 times
+    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000), // Exponential backoff
   });
 
   // Fetch filter options
@@ -174,8 +184,8 @@ const Index = () => {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <p className="text-lg font-medium text-foreground">
-              {isLoading ? (
-                "Loading companies..."
+              {isLoading || isSearching ? (
+                isSearching ? "Searching..." : "Loading companies..."
               ) : isError ? (
                 "Error loading companies"
               ) : (
@@ -200,7 +210,7 @@ const Index = () => {
         </div>
 
         {/* Companies Grid */}
-        {isLoading ? (
+        {isLoading || isSearching ? (
           <LoadingSkeleton />
         ) : isError ? (
           <div className="text-center py-12">
@@ -211,7 +221,7 @@ const Index = () => {
               {error?.message || "An unexpected error occurred"}
             </p>
             <Button 
-              onClick={() => window.location.reload()} 
+              onClick={() => refetch()} 
               variant="outline"
             >
               Try Again

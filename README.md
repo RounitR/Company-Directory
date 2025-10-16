@@ -1,4 +1,15 @@
-# Welcome to your Lovable project
+# Company Directory
+
+A modern, responsive web application for discovering and exploring companies across various industries, locations, and sizes. Built with React, TypeScript, and TanStack Query for optimal performance and user experience.
+
+## Features
+
+- 🔍 **Smart Search**: Debounced search with real-time results
+- 🏷️ **Advanced Filtering**: Filter by industry, location, company size, and founding year
+- 📊 **Sorting Options**: Sort companies by name or founding year
+- 📱 **Responsive Design**: Optimized for desktop, tablet, and mobile devices
+- ⚡ **Performance**: Efficient data fetching with caching and pagination
+- 🎨 **Modern UI**: Clean, accessible interface with smooth animations
 
 ## Project info
 
@@ -34,6 +45,9 @@ npm i
 
 # Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
+
+# Step 5: (Optional) Start the JSON Server for development API
+npm run api
 ```
 
 **Edit a file directly in GitHub**
@@ -54,15 +68,50 @@ npm run dev
 
 This project is built with:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- **Vite** - Fast build tool and development server
+- **TypeScript** - Type-safe JavaScript
+- **React** - UI library with hooks and modern patterns
+- **TanStack Query** - Data fetching and caching
+- **shadcn/ui** - Modern, accessible UI components
+- **Tailwind CSS** - Utility-first CSS framework
+- **Lucide React** - Beautiful icons
+- **JSON Server** - Mock REST API for development
 
 ## How can I deploy this project?
 
+### Option 1: Lovable (Recommended)
+
 Simply open [Lovable](https://lovable.dev/projects/1dd8bd03-6141-4a00-8324-b59a0ff13a5a) and click on Share -> Publish.
+
+### Option 2: Netlify
+
+1. Build the project:
+   ```sh
+   npm run build
+   ```
+
+2. Deploy the `dist` folder to Netlify:
+   - Drag and drop the `dist` folder to [Netlify Drop](https://app.netlify.com/drop)
+   - Or connect your GitHub repository to Netlify for automatic deployments
+
+3. The `public/_redirects` file is already configured for SPA routing.
+
+### Option 3: Vercel
+
+1. Install Vercel CLI:
+   ```sh
+   npm i -g vercel
+   ```
+
+2. Deploy:
+   ```sh
+   npm run build
+   vercel --prod
+   ```
+
+### Option 4: Other Static Hosting
+
+The application can be deployed to any static hosting service (GitHub Pages, Firebase Hosting, etc.) by building the project and serving the `dist` folder.
 
 ## Can I connect a custom domain to my Lovable project?
 
