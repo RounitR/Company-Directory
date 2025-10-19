@@ -1,4 +1,0 @@
-{
-  "/api/companies": "/companies",
-  "/api/companies/:id": "/companies/:id"
-}

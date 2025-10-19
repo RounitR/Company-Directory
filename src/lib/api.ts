@@ -44,7 +44,7 @@ const API_BASE_URL = isDevelopment
   : window.location.origin;
 
 // Helper function to build query string
-function buildQueryString(params: Record<string, any>): string {
+function buildQueryString(params: Record<string, string | number | boolean>): string {
   const searchParams = new URLSearchParams();
   
   Object.entries(params).forEach(([key, value]) => {
@@ -58,7 +58,7 @@ function buildQueryString(params: Record<string, any>): string {
 
 // Development API (JSON Server)
 async function fetchFromJsonServer(params: CompaniesQueryParams): Promise<ApiResponse<Company[]>> {
-  const queryParams: Record<string, any> = {};
+  const queryParams: Record<string, string | number> = {};
   
   // Handle search
   if (params.search) {
@@ -96,13 +96,33 @@ async function fetchFromJsonServer(params: CompaniesQueryParams): Promise<ApiRes
   const data = await response.json();
   
   // Convert IDs to strings for consistency
-  const companiesWithStringIds = data.map((company: any) => ({
+  const companiesWithStringIds = data.map((company: Company & { id: string | number }) => ({
     ...company,
     id: company.id.toString()
   }));
   
   // JSON Server returns total count in X-Total-Count header
-  const total = response.headers.get('X-Total-Count');
+  let total = response.headers.get("X-Total-Count");
+
+  // If X-Total-Count header is missing, fetch total count separately
+  if (!total && (params.page || params.limit)) {
+    try {
+      const totalQueryParams = { ...queryParams };
+      delete totalQueryParams._page;
+      delete totalQueryParams._limit;
+      const totalQueryString = buildQueryString(totalQueryParams);
+      const totalUrl = `${API_BASE_URL}/companies${
+        totalQueryString ? `?${totalQueryString}` : ""
+      }`;
+      const totalResponse = await fetch(totalUrl);
+      if (totalResponse.ok) {
+        const totalData = await totalResponse.json();
+        total = totalData.length.toString();
+      }
+    } catch (error) {
+      console.warn("Failed to fetch total count:", error);
+    }
+  }
   
   return {
     data: companiesWithStringIds,
@@ -120,7 +140,7 @@ async function fetchFromStaticJson(params: CompaniesQueryParams): Promise<ApiRes
   }
   
   const jsonData = await response.json();
-  let companies: any[] = jsonData.companies || jsonData;
+  let companies: (Company & { id: string | number })[] = jsonData.companies || jsonData;
   
   // Convert IDs to strings for consistency
   companies = companies.map(company => ({
@@ -201,11 +221,8 @@ async function fetchFromStaticJson(params: CompaniesQueryParams): Promise<ApiRes
 // Main API function with dev/prod adapter
 export async function fetchCompanies(params: CompaniesQueryParams = {}): Promise<ApiResponse<Company[]>> {
   try {
-    if (isDevelopment) {
-      return await fetchFromJsonServer(params);
-    } else {
-      return await fetchFromStaticJson(params);
-    }
+    // Use static JSON implementation for both dev and prod due to JSON Server sorting issues
+    return await fetchFromStaticJson(params);
   } catch (error) {
     console.error('Error fetching companies:', error);
     throw error;

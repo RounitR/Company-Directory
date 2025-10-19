@@ -1,122 +1,162 @@
 # Company Directory
 
-A modern, responsive web application for discovering and exploring companies across various industries, locations, and sizes. Built with React, TypeScript, and TanStack Query for optimal performance and user experience.
+A modern, responsive web application for discovering and exploring Indian companies across various industries, locations, and sizes. Built with React, TypeScript, and modern web technologies for optimal performance and user experience.
+
+## Screenshot
+
+![Company Directory Homepage](./screenshot.png)
+
+*Homepage showing the company directory with search, filtering, and company listings*
 
 ## Features
 
-- 🔍 **Smart Search**: Debounced search with real-time results
-- 🏷️ **Advanced Filtering**: Filter by industry, location, company size, and founding year
-- 📊 **Sorting Options**: Sort companies by name or founding year
-- 📱 **Responsive Design**: Optimized for desktop, tablet, and mobile devices
-- ⚡ **Performance**: Efficient data fetching with caching and pagination
-- 🎨 **Modern UI**: Clean, accessible interface with smooth animations
+- **Smart Search**: Real-time search with debounced input for smooth performance
+- **Advanced Filtering**: Multi-criteria filtering by industry, location, company size, and founding year
+- **Intelligent Sorting**: Sort companies by name (alphabetical) or founding year
+- **Responsive Design**: Fully optimized for desktop, tablet, and mobile devices
+- **High Performance**: Efficient data fetching with caching and server-side pagination
+- **Modern UI**: Clean, accessible interface with smooth animations and loading states
+- **Accessibility**: Full keyboard navigation and screen reader support
 
-## Project info
+## Dataset
 
-**URL**: https://lovable.dev/projects/1dd8bd03-6141-4a00-8324-b59a0ff13a5a
+This application features a comprehensive dataset of **60 prominent Indian companies** representing the diverse business landscape of India:
 
-## How can I edit this code?
+- **Industries**: Technology, Banking, Telecommunications, Energy, Automotive, Pharmaceuticals, Steel, Retail, and more
+- **Locations**: Major Indian business hubs including Mumbai, Bangalore, Delhi, Chennai, Hyderabad, Pune, and others
+- **Company Sizes**: Ranging from Large enterprises (10,000+ employees) to Medium-sized companies (1,000-9,999 employees)
+- **Historical Range**: Companies founded from 1868 to 2007, showcasing India's industrial evolution
 
-There are several ways of editing your application.
+The dataset includes industry leaders like Tata Consultancy Services, Reliance Industries, HDFC Bank, Infosys, Wipro, and many other major corporations.
 
-**Use Lovable**
+## Technology Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/1dd8bd03-6141-4a00-8324-b59a0ff13a5a) and start prompting.
+- **Frontend Framework**: React 18 with TypeScript
+- **Build Tool**: Vite for fast development and optimized builds
+- **Styling**: Tailwind CSS with shadcn/ui components
+- **Data Fetching**: TanStack Query for efficient caching and state management
+- **Icons**: Lucide React for consistent iconography
+- **Development API**: JSON Server for mock REST API during development
 
-Changes made via Lovable will be committed automatically to this repo.
+## Installation
 
-**Use your preferred IDE**
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd company-directory
+   ```
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+3. **Start development server**
+   ```bash
+   npm run dev
+   ```
 
-Follow these steps:
+4. **Start JSON Server (for development)**
+   ```bash
+   npm run api
+   ```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+The application will be available at `http://localhost:8080`
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## Available Scripts
 
-# Step 3: Install the necessary dependencies.
-npm i
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build locally
+- `npm run api` - Start JSON Server for development API
+- `npm run lint` - Run ESLint for code quality
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+## Deployment
 
-# Step 5: (Optional) Start the JSON Server for development API
-npm run api
+### Production Build
+
+```bash
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+The build artifacts will be stored in the `dist/` directory.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Netlify Deployment
 
-**Use GitHub Codespaces**
+1. Build the project: `npm run build`
+2. Deploy the `dist` folder to Netlify
+3. The `_redirects` file is already configured for SPA routing
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+For automatic deployments, connect your GitHub repository to Netlify and set the build command to `npm run build` with publish directory as `dist`.
 
-## What technologies are used for this project?
+## Project Structure
 
-This project is built with:
+```
+src/
+├── components/          # Reusable UI components
+│   ├── CompanyCard.tsx     # Individual company display
+│   ├── FilterPanel.tsx     # Search and filter controls
+│   ├── LoadingSkeleton.tsx # Loading state components
+│   └── ui/                 # shadcn/ui components
+├── hooks/              # Custom React hooks
+│   ├── use-debounce.ts    # Search debouncing
+│   └── use-mobile.tsx     # Responsive utilities
+├── lib/                # Utility functions and API
+│   ├── api.ts             # Data fetching logic
+│   └── utils.ts           # Helper functions
+├── pages/              # Application pages
+│   └── Index.tsx          # Main company directory page
+└── data/               # Static data and types
+```
 
-- **Vite** - Fast build tool and development server
-- **TypeScript** - Type-safe JavaScript
-- **React** - UI library with hooks and modern patterns
-- **TanStack Query** - Data fetching and caching
-- **shadcn/ui** - Modern, accessible UI components
-- **Tailwind CSS** - Utility-first CSS framework
-- **Lucide React** - Beautiful icons
-- **JSON Server** - Mock REST API for development
+## Key Features Implementation
 
-## How can I deploy this project?
+### Search & Filtering
+- **Debounced Search**: 300ms delay for optimal performance
+- **Multi-criteria Filtering**: Industry, location, size, and founding year
+- **Real-time Results**: Instant feedback with loading states
 
-### Option 1: Lovable (Recommended)
+### Performance Optimizations
+- **Data Caching**: TanStack Query for efficient data management
+- **Pagination**: Server-side pagination with proper total count handling
+- **Lazy Loading**: Optimized component rendering
+- **Responsive Images**: Efficient asset loading
 
-Simply open [Lovable](https://lovable.dev/projects/1dd8bd03-6141-4a00-8324-b59a0ff13a5a) and click on Share -> Publish.
+### User Experience
+- **Loading States**: Skeleton screens during data fetching
+- **Error Handling**: Graceful error recovery with retry options
+- **Empty States**: Helpful messages when no results found
+- **Keyboard Navigation**: Full accessibility support
 
-### Option 2: Netlify
+## Configuration
 
-1. Build the project:
-   ```sh
-   npm run build
-   ```
+### Environment Setup
+The application automatically detects the environment and uses appropriate data sources:
+- **Development**: JSON Server API (`http://localhost:3001`)
+- **Production**: Static JSON file for optimal performance
 
-2. Deploy the `dist` folder to Netlify:
-   - Drag and drop the `dist` folder to [Netlify Drop](https://app.netlify.com/drop)
-   - Or connect your GitHub repository to Netlify for automatic deployments
+### API Endpoints
+- `GET /companies` - Fetch companies with query parameters
+- Supports: `search`, `industry`, `location`, `size`, `founded`, `sortBy`, `sortOrder`, `page`, `limit`
 
-3. The `public/_redirects` file is already configured for SPA routing.
+## Contributing
 
-### Option 3: Vercel
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/new-feature`
+3. Commit changes: `git commit -am 'Add new feature'`
+4. Push to branch: `git push origin feature/new-feature`
+5. Submit a pull request
 
-1. Install Vercel CLI:
-   ```sh
-   npm i -g vercel
-   ```
+## License
 
-2. Deploy:
-   ```sh
-   npm run build
-   vercel --prod
-   ```
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-### Option 4: Other Static Hosting
+## Acknowledgments
 
-The application can be deployed to any static hosting service (GitHub Pages, Firebase Hosting, etc.) by building the project and serving the `dist` folder.
+- Data sourced from publicly available information about Indian companies
+- UI components built with shadcn/ui design system
+- Icons provided by Lucide React
 
-## Can I connect a custom domain to my Lovable project?
+---
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+**Built for exploring India's corporate landscape**
